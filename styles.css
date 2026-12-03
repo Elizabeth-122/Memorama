@@ -213,13 +213,15 @@ button:hover {
 @media (max-width: 480px) {
 
     body {
-        padding: 20px 8px 0;
+        padding: 0 8px;
         background-attachment: scroll;
+        justify-content: center;
     }
 
     .contenedor {
         width: 100%;
         padding: 32px 18px;
+        margin-top: 20px;
         margin-bottom: 20px;
     }
 
