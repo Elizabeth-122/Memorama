@@ -19,7 +19,7 @@ body {
     font-family: Arial, sans-serif;
     background-image: url("img/fondo cuadros.jpeg");
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-attachment: fixed;
     background-repeat: no-repeat;
 
@@ -29,7 +29,7 @@ body {
     flex-direction: column;
     align-items: center;
 
-    padding: 65px 15px 0;
+    padding: 110px 15px 0;
 }
 
 /* CONTENEDOR PRINCIPAL */
@@ -192,7 +192,7 @@ button:hover {
 @media (max-width: 700px) {
 
     body {
-        padding: 35px 10px 0;
+        padding: 75px 10px 0;
     }
 
     .contenedor {
@@ -213,15 +213,16 @@ button:hover {
 @media (max-width: 480px) {
 
     body {
-        padding: 0 8px;
+        padding: 55px 8px 0;
         background-attachment: scroll;
-        justify-content: center;
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: repeat-y;
     }
 
     .contenedor {
         width: 100%;
         padding: 32px 18px;
-        margin-top: 20px;
         margin-bottom: 20px;
     }
 
