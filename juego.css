@@ -1,0 +1,284 @@
+@font-face {
+    font-family: "Milky Matcha";
+    src: url("fuente/Milky Matcha.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("img/fondo cuadros.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 15px;
+}
+
+/* CONTENEDOR DEL JUEGO */
+.contenedor-juego {
+    background-color: white;
+    width: 96%;
+    max-width: 1100px;
+    padding: 45px 40px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    margin: 0 auto;
+}
+
+/* TÍTULO */
+h1 {
+    font-family: "Milky Matcha", sans-serif;
+    font-size: 38px;
+    color: #5145a5;
+    margin-bottom: 15px;
+}
+
+.descripcion {
+    color: #777;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* INFORMACIÓN DEL JUEGO */
+.informacion-juego {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    color: #49347e;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+/* TABLERO */
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 25px;
+}
+
+/* CARTAS */
+.carta {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: transparent;
+    position: relative;
+}
+
+.carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.carta .imagen-frente {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.contenido-carta {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    pointer-events: none;
+}
+
+.carta [hidden] {
+    display: none !important;
+}
+
+/* BOTÓN REGRESAR */
+.btn-regresar {
+    background-color: #cfc2f5;
+    color: #49347e;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-regresar:hover {
+    transform: scale(1.05);
+    filter: brightness(0.95);
+}
+
+/* MENSAJE DE VICTORIA */
+.mensaje-victoria {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.mensaje-victoria[hidden] {
+    display: none !important;
+}
+
+/* CUADRO DE VICTORIA */
+.contenido-victoria {
+    background-color: white;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.contenido-victoria h2 {
+    color: #5145a5;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contenido-victoria p {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.contenido-victoria button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: #cfc2f5;
+    color: #49347e;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contenido-victoria button:hover {
+    filter: brightness(0.95);
+}
+
+/* CONFETI */
+#contenedor-confeti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.confeti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: caer 3s linear forwards;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* TABLETAS */
+@media (max-width: 700px) {
+
+    .contenedor-juego {
+        width: 96%;
+        padding: 30px 18px;
+    }
+
+    .tablero {
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 8px;
+    }
+
+    .contenedor-juego {
+        width: 100%;
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .descripcion {
+        font-size: 15px;
+    }
+
+    .informacion-juego {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .tablero {
+        gap: 7px;
+    }
+
+    .contenido-carta {
+        font-size: 15px;
+    }
+
+    .btn-regresar {
+        font-size: 14px;
+        padding: 12px 18px;
+    }
+}

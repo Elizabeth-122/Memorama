@@ -1,0 +1,266 @@
+@font-face {
+    font-family: "Milky Matcha";
+    src: url("fuente/Milky Matcha.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("img/fondo cuadros.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 65px 15px 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    background-color: white;
+    width: 96%;
+    max-width: 1100px;
+    padding: 55px 45px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+}
+
+/* TÍTULO */
+h1 {
+    font-family: "Milky Matcha", sans-serif;
+    font-size: 44px;
+    margin-bottom: 20px;
+    background: linear-gradient(to bottom, #2f2860, #5f47ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* DESCRIPCIÓN */
+.descripcion {
+    color: #555;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* OPERACIONES */
+.operaciones {
+    color: #777;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.seleccion-operaciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.seleccion-operaciones button {
+    padding: 13px 18px;
+    font-size: 16px;
+}
+
+.suma {
+    background-color: #b9edc7;
+    color: #246b39;
+}
+
+.resta {
+    background-color: #f5baba;
+    color: #8b3030;
+}
+
+.multiplicacion {
+    background-color: #cfc2f5;
+    color: #49347e;
+}
+
+.division {
+    background-color: #ffe3a3;
+    color: #805b12;
+}
+
+/* NIVELES */
+h2 {
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 28px;
+}
+
+.niveles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* BOTONES */
+button {
+    border: none;
+    padding: 17px 28px;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.facil {
+    background-color: #b9edc7;
+    color: #246b39;
+}
+
+.medio {
+    background-color: #ffe3a3;
+    color: #805b12;
+}
+
+.dificil {
+    background-color: #f5baba;
+    color: #8b3030;
+}
+
+.btn-personalizado {
+    background-color: #cfc2f5;
+    color: #49347e;
+    margin-top: 25px;
+    width: 100%;
+}
+
+/* EFECTOS */
+button:hover {
+    transform: scale(1.05);
+    filter: brightness(0.95);
+}
+
+.seleccionado {
+    outline: 3px solid #333;
+    transform: scale(1.05);
+}
+
+/* BOTÓN JUGAR */
+#btn-jugar {
+    margin-top: 25px;
+}
+
+/* PIE DE PÁGINA */
+.piepagina {
+    width: 100%;
+    background-color: #51458A;
+    color: white;
+    padding: 22px 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: auto;
+}
+
+.piepagina p:first-child {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* TABLETAS */
+@media (max-width: 700px) {
+
+    body {
+        padding: 35px 10px 0;
+    }
+
+    .contenedor {
+        width: 96%;
+        padding: 40px 25px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 8px 0;
+        background-attachment: scroll;
+    }
+
+    .contenedor {
+        width: 100%;
+        padding: 32px 18px;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    .operaciones {
+        font-size: 15px;
+    }
+
+    .seleccion-operaciones {
+        gap: 9px;
+    }
+
+    .seleccion-operaciones button {
+        font-size: 13px;
+        padding: 11px 12px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin-bottom: 22px;
+    }
+
+    .niveles {
+        gap: 10px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 13px 19px;
+    }
+
+    .piepagina {
+        padding: 18px 12px;
+        font-size: 12px;
+    }
+}
